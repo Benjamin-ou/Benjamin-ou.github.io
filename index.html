@@ -1,5 +1,335 @@
 <!DOCTYPE html>
+<html lang="en"><!DOCTYPE html>
 <html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benjamin Owusu – HR Operations &amp; People Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F7; --grid:#DCE3EC; --ink:#14213D; --muted:#4F5D75; --surface:#FFFFFF;
+  --line:#C9D3E0; --accent:#2F5BFF; --accent-ink:#FFFFFF; --warm:#E8A400; --good:#1F8A70;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0F1624;--grid:#1A2438;--ink:#E8EEF8;--muted:#9AA8C0;--surface:#172033;--line:#2A3752;--accent:#6D8BFF;--accent-ink:#0F1624;--warm:#F2B72A;--good:#3CC1A0;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0F1624;--grid:#1A2438;--ink:#E8EEF8;--muted:#9AA8C0;--surface:#172033;--line:#2A3752;--accent:#6D8BFF;--accent-ink:#0F1624;--warm:#F2B72A;--good:#3CC1A0;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "IBM Plex Sans",system-ui,sans-serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;gap:1rem;flex-wrap:wrap}
+nav .logo{font:800 1.15rem "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{color:var(--muted);text-decoration:none;font-weight:500}
+nav ul a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center;padding:3rem 0 4rem}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800}
+.hero p{max-width:34rem;color:var(--muted);margin:1.25rem 0 1.75rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.25rem;border-radius:6px;font-weight:500;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.1rem .9rem}
+.chart h2{font-size:1.05rem;letter-spacing:0}
+.chart .sub{color:var(--muted);font-size:.9rem;margin:.2rem 0 .8rem}
+.chart svg{width:100%;height:auto;display:block}
+.bar{fill:var(--line);transition:fill .15s}
+.bar.peak{fill:var(--accent)}
+.bar:hover,.bar.on{fill:var(--warm)}
+.axis{fill:var(--muted);font:11px "IBM Plex Sans",sans-serif}
+.readout{min-height:1.6em;font-weight:500;margin-top:.4rem}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.5rem}
+.lede{color:var(--muted);max-width:36rem;margin:0 0 2rem}
+.projects{display:grid;gap:1.25rem}
+.project{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:6px;padding:1.5rem;display:grid;grid-template-columns:1fr 1.4fr;gap:1.5rem}
+.project:nth-child(2){border-left-color:var(--warm)}
+.project:nth-child(3){border-left-color:var(--good)}
+.project h3{font-size:1.5rem;margin-bottom:.6rem}
+.tools{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;padding:0;margin:.8rem 0 0}
+.tools li{border:1px solid var(--line);border-radius:4px;padding:.1rem .55rem;font-size:.85rem;color:var(--muted)}
+.project dl{margin:0}
+.project dt{font-weight:500;margin-top:.6rem}
+.project dt:first-child{margin-top:0}
+.project dd{margin:.1rem 0 0;color:var(--muted)}
+.stats{list-style:none;margin:0;padding:0}
+.stats li{padding:.75rem 0;border-top:1px solid var(--line)}
+.stats li:first-child{border-top:0;padding-top:.2rem}
+.stats b{font:800 1.7rem "Bricolage Grotesque",sans-serif;margin-right:.5rem}
+.stats span{color:var(--muted)}
+.meter{height:8px;background:var(--line);border-radius:4px;margin-top:.45rem;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);animation:grow 1.1s ease-out}
+@keyframes grow{from{width:0}}
+.meta{color:var(--muted);margin:0 0 .4rem;font-size:.95rem}
+.note{color:var(--muted);font-size:.85rem;margin:.9rem 0 0}
+@media (prefers-reduced-motion:reduce){.meter i{animation:none}}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:start}
+.feature img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:8px}
+.feature h3{font-size:1.6rem;margin-bottom:.6rem}
+.feature ul.f{margin:.8rem 0 1rem;padding-left:1.1rem}
+.feature ul.f li{margin-bottom:.45rem}
+@media (max-width:760px){.feature{grid-template-columns:1fr}}
+.group{margin-top:2.5rem}
+.group h3{font-size:1.25rem;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.2rem}
+.pcard h4{font:700 1.1rem/1.25 "Bricolage Grotesque",sans-serif;margin:0 0 .4rem}
+.pcard p{margin:.5rem 0 0;color:var(--muted);font-size:.98rem}
+.lab{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:.9rem 0 0 !important}
+.pcard .lab+.tools{margin-top:.35rem}
+.tools.t li{border-color:var(--accent);color:var(--accent)}
+.pnav{display:flex;gap:.6rem;flex-wrap:wrap;margin:0 0 1.75rem}
+.pnav a{padding:.4rem .9rem;border:1.5px solid var(--accent);border-radius:999px;text-decoration:none;font-weight:500}
+.proj{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:8px;padding:1.5rem;margin-bottom:2rem}
+.proj h3{font-size:1.6rem;margin-bottom:.5rem}
+.proj h4{font:700 1.1rem "Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;margin:1.5rem 0 .5rem}
+.proj ol.l,.proj ul.l{padding-left:1.25rem;margin:.4rem 0}.proj li{margin-bottom:.4rem}
+.proj .meta{margin:.6rem 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:.75rem 0}
+.figs img{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.dash{margin:.75rem 0;padding:1rem;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+details{margin-top:.8rem;border:1px solid var(--line);border-radius:6px;padding:.6rem .9rem}
+summary{cursor:pointer;font-weight:500}
+pre{overflow-x:auto;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);padding:.8rem;border-radius:6px;margin:.6rem 0 0;max-height:420px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.proj ul.tools:empty{display:none}
+@media (max-width:760px){.proj{padding:1rem}.dash{padding:.6rem}}
+:root{--mid:#6D8BFF;--faint:#C9D3E0}
+@media (prefers-color-scheme:dark){:root{--mid:#4A66C9;--faint:#3A4863}}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.skills h3{font-size:1.15rem;margin-bottom:.5rem}
+.skills ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.about p{margin:0 0 1rem;max-width:34rem}
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted)}
+.todo{background:var(--warm);color:#14213D;padding:.1rem .35rem;border-radius:3px;font-size:.9em}
+@media (max-width:760px){
+  .hero,.project,.about{grid-template-columns:1fr}
+  .hero{padding-top:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+.shot{display:block;margin:.75rem 0}.shot img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:8px}
+.pm{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;align-items:start}.pm.tall{grid-template-columns:minmax(0,340px) 1fr}
+.proj .meta{margin:.2rem 0 .6rem}
+@media (max-width:760px){.pm,.pm.tall{grid-template-columns:1fr}.pm.tall .shot{max-width:340px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#top">Benjamin Owusu</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#project">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <h1>I support the full employee lifecycle, from hiring to offboarding.</h1>
+      <p>I’m an HR and People Operations professional in Paris with 2+ years of experience in recruitment, onboarding, employee relations, contract administration, benefits, leave, training and HR policy. I keep HR records audit-ready and use data to report on the workforce.</p>
+      <div class="btns">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="chart" style="margin:0">
+      <h2>Results from my work</h2>
+      <p class="sub">Outcomes from my role at The Capital Group Ltd.</p>
+      <ul class="stats">
+        <li><b>40%</b><span>shorter time-to-fill, through a better recruitment process and talent pipelines</span><div class="meter"><i style="width:40%"></i></div></li>
+        <li><b>100%</b><span>compliance with audit requirements and documentation standards</span><div class="meter"><i style="width:100%"></i></div></li>
+        <li><b>35%</b><span>more organisational capacity, through workforce planning</span></li>
+        <li><b>100+</b><span>employees covered by the department’s first SOP and a salary restructuring</span></li>
+      </ul>
+    </figure>
+  </header>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Work</h2>
+    <p class="lede">Two roles, in Accra and Paris: one in people operations, one in business operations.</p>
+    <div class="projects">
+      <article class="project">
+        <div>
+          <h3>Business Operations Intern</h3>
+          <p class="meta">Blackstar Distribution, Paris, France · May – Oct 2026</p>
+          <ul class="tools"><li>Excel</li><li>Power Query</li><li>Power BI</li><li>Microsoft 365</li></ul>
+        </div>
+        <dl>
+          <dt>What I did</dt><dd>Coordinated daily operations and administrative tasks. Oversaw order processing, kept transaction records accurate and followed up on pending orders. Coordinated warehouse activity: inventory handling, stock replenishment and order dispatch.</dd>
+          <dt>Reporting</dt><dd>Built and maintained dashboards and reports in Excel, Power Query and Power BI for performance monitoring, trend analysis and management decisions.</dd>
+        </dl>
+      </article>
+      <article class="project">
+        <div>
+          <h3>People and Operations Coordinator</h3>
+          <p class="meta">The Capital Group Ltd, Accra, Ghana · Aug 2023 – Sep 2025</p>
+          <ul class="tools"><li>MonakERP HRIS</li><li>Excel</li><li>Power Query</li></ul>
+        </div>
+        <dl>
+          <dt>Recruitment</dt><dd>Led talent acquisition for 20+ entry-level, managerial and executive positions: workforce planning with business leaders, sourcing, candidate selection, offers and onboarding.</dd>
+          <dt>Employee lifecycle</dt><dd>Managed onboarding, contracts, employee movements and offboarding for 100+ employees. Ran payroll, benefits and leave administration in the HRIS.</dd>
+          <dt>Employee relations and performance</dt><dd>Worked with managers and employees to resolve workplace matters and support engagement and retention. Led performance and probation reviews and coordinated training across departments.</dd>
+          <dt>Policy and compliance</dt><dd>Kept audit-ready HR records, in line with employment law and internal policy. Wrote the HR department’s first SOP, led a salary restructuring and designed organograms for 100+ employees.</dd>
+          <dt>Result</dt><dd>Time-to-fill down 40%, organisational capacity up 35%, 100% of employee assessments completed, 100% documentation compliance, and manual reporting effort down 30% after automating workforce reports.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="project"><div class="wrap"><h2>Projects</h2><p class="lede">Two dashboards and three process maps. Each one shows what the picture says and how a manager could use it. Select an image to open it full size.</p><nav class="pnav" aria-label="Projects"><a href="#p-ecom">E-commerce sales</a><a href="#p-hrdash">HR management</a><a href="#p-inv">Order fulfilment</a><a href="#p-rec">Recruitment</a><a href="#p-crm">Complaints</a></nav>
+
+<article class="proj" id="p-ecom" style="border-left-color:var(--accent)">
+<h3>E-Commerce Sales Dashboard: Which Months and Regions Drive Sales?</h3>
+<p>A one-page dashboard of sales and profit for the Auto &amp; Accessories category, by month and by region.</p>
+<p class="meta"><strong>Data:</strong> Sample e-commerce sales data, filtered to Auto &amp; Accessories.</p>
+<a class="shot" href="images/ecommerce-sales-dashboard.png" target="_blank" rel="noopener"><img src="images/ecommerce-sales-dashboard.png" alt="E-commerce sales dashboard for Auto and Accessories. Total sales 1,097,139, total profit 484,278, profit margin 44.1%, best month October. A column chart shows sales and profit for each month, and a second chart shows sales by region." loading="lazy"></a>
+<h4>Business question</h4>
+<p>Where does the money come from, and is it steady through the year?</p>
+<h4>Key findings</h4>
+<ol class="l">
+<li><strong>Profit margin is 44.1%.</strong> Sales were 1,097,139 and profit was 484,278.</li>
+<li><strong>Sales are steady all year.</strong> Monthly sales stay in a narrow band of roughly 85,000 to 97,000, so there is no strong seasonal peak. October is the best month.</li>
+<li><strong>Two regions carry a third of sales.</strong> Central is the largest at roughly 225,000, about a fifth of the total. South follows at roughly 140,000. Canada is the smallest at about 10,000.</li>
+</ol>
+<p class="note">Regional and monthly values are read from the charts, so they are approximate. The totals are shown on the dashboard.</p>
+<h4>How a manager could use it</h4>
+<ul class="l"><li>Look at why Canada and the Caribbean sell so little: is it demand, delivery or stock?</li><li>Check what Central does differently, and whether South can follow.</li><li>Plan stock evenly across the year rather than for a peak.</li></ul>
+</article>
+
+<article class="proj" id="p-hrdash" style="border-left-color:var(--warm)">
+<h3>HR Management Dashboard: Headcount, Pay, Age and Turnover</h3>
+<p>An interactive workforce dashboard with filters for gender, employment status and country (Brazil, China, United States).</p>
+<p class="meta"><strong>Data:</strong> Sample employee dataset of 1,000 records.</p>
+<a class="shot" href="images/hr-management-dashboard.png" target="_blank" rel="noopener"><img src="images/hr-management-dashboard.png" alt="Human resource management dashboard. Head count 1,000, 915 active and 85 inactive employees, turnover rate 9%, average age 44. Charts show employees by department and gender, employees by salary band, and employee count and average salary by age group." loading="lazy"></a>
+<h4>Business question</h4>
+<p>What does the workforce look like, and where should HR look first?</p>
+<h4>Key findings</h4>
+<ol class="l">
+<li><strong>Turnover is 9%.</strong> 85 of 1,000 employees are inactive and 915 are active.</li>
+<li><strong>IT is the largest department</strong> with 241 people, followed by Engineering (158) and Sales (140). Accounting is the smallest (96).</li>
+<li><strong>Pay is concentrated at the lower end.</strong> 420 employees (42%) are in the lowest band, 40,000 to 89,999. Only 33 earn 240,000 or more.</li>
+<li><strong>The 45 to 54 group is the largest</strong> (296 people), but average pay peaks at 35 to 44 (about 117,000) and is lowest at 55 to 65 (about 108,000).</li>
+<li><strong>Average salary is close by gender:</strong> about 112,000 for women and 114,000 for men.</li>
+<li><strong>Average age is 44.</strong> Asian employees are the largest group in the ethnic diversity ratio (40%), then Caucasian (27%), Latino (25%) and Black (7%).</li>
+</ol>
+<h4>How a manager could use it</h4>
+<ul class="l"><li>Switch the status filter to Inactive to see who is leaving, then compare by country.</li><li>Review why average pay falls for the 55 to 65 group.</li><li>Use the salary bands as the starting point for a pay review.</li></ul>
+</article>
+
+<article class="proj" id="p-inv" style="border-left-color:var(--good)">
+<h3>Inventory Management and Order Fulfilment Process</h3>
+<p class="meta">Process map for Apex Logistics Ltd</p>
+<div class="pm tall">
+<a class="shot" href="images/process-inventory-order-fulfilment.jpg" target="_blank" rel="noopener"><img src="images/process-inventory-order-fulfilment.jpg" alt="Flowchart of the Apex Logistics inventory management and order fulfilment process. After verifying the order, the process checks stock. If stock is available the order is confirmed. If not, it triggers replenishment, a purchase order, receiving and inspection, and an inventory update before confirmation. The order is then picked, packed, dispatched, delivered and marked complete." loading="lazy"></a>
+<div>
+<h4 style="margin-top:0">What the map shows</h4>
+<p>The path of a customer order from receipt to completion, with one decision: is the stock available?</p>
+<ul class="l">
+<li><strong>Before confirmation:</strong> verify the order details and check inventory availability.</li>
+<li><strong>If stock is available,</strong> the order is confirmed straight away.</li>
+<li><strong>If it is not,</strong> a replenishment branch runs first: initiate replenishment, send a purchase order to the supplier, receive and inspect the stock, then update inventory records. It rejoins the main flow at order confirmation.</li>
+<li><strong>After confirmation:</strong> pick and pack, dispatch, deliver, then update the order status.</li>
+</ul>
+<h4>Control points</h4>
+<ul class="l"><li>Stock is checked before the customer is committed.</li><li>Delivered stock is inspected before it is counted.</li><li>Inventory records are updated before the order is confirmed, which keeps stock figures reliable.</li></ul>
+</div></div>
+</article>
+
+<article class="proj" id="p-rec" style="border-left-color:var(--accent)">
+<h3>Recruitment and Employee Onboarding Process</h3>
+<p class="meta">Process map for Connect Afriq Ltd</p>
+<a class="shot" href="images/process-recruitment-onboarding.jpg" target="_blank" rel="noopener"><img src="images/process-recruitment-onboarding.jpg" alt="Flowchart of the Connect Afriq recruitment and onboarding process in eight steps: vacancy request, approve vacancy, job advert, CV screening, interviews, approve offer, offer and contract, onboarding. Finance approves at two gates, and rejected items go to a revise step and return to the process." loading="lazy"></a>
+<h4>What the map shows</h4>
+<p>Eight steps from vacancy request to onboarding, each with a named owner, and two approval gates.</p>
+<ul class="l">
+<li><strong>Hiring Manager</strong> raises the vacancy request and runs the interviews.</li>
+<li><strong>HR Team</strong> places the job advert, screens CVs, and prepares the offer and contract.</li>
+<li><strong>Finance</strong> approves at two gates: the vacancy before it is advertised, and the offer before it is issued.</li>
+<li><strong>New Hire and IT</strong> complete onboarding.</li>
+<li><strong>Rework loops:</strong> a rejected vacancy goes to revise and resubmit, and a rejected offer goes to revise offer. Both return to the process rather than ending it.</li>
+</ul>
+<h4>Control points</h4>
+<ul class="l"><li>No role is advertised without budget approval.</li><li>No offer is made without a second approval.</li><li>Every step has one owner, so delays can be traced to a team.</li></ul>
+</article>
+
+<article class="proj" id="p-crm" style="border-left-color:var(--warm)">
+<h3>Customer Complaint Management Process</h3>
+<p class="meta">Swimlane process map for Africa Style Collection, Customer Service</p>
+<a class="shot" href="images/process-customer-complaints.jpg" target="_blank" rel="noopener"><img src="images/process-customer-complaints.jpg" alt="Swimlane diagram of the Africa Style Collection customer complaint process across six stages and five lanes: complainant, customer care, back office users, management and external parties. It includes an escalation decision, a satisfaction check that reopens the case if the customer is not satisfied, and a 48-hour acknowledgement target." loading="lazy"></a>
+<h4>What the map shows</h4>
+<p>Six stages (submission, registration, investigation, escalation, resolution and customer feedback) across five lanes, so each team can see its part.</p>
+<ul class="l">
+<li><strong>Complainant:</strong> submits a complaint through any channel and gives feedback at the end.</li>
+<li><strong>Customer Care:</strong> acknowledges and registers the case, then updates the customer with the resolution.</li>
+<li><strong>Back office users:</strong> investigate to find the root cause, then take corrective action.</li>
+<li><strong>Management:</strong> reviews escalated cases and tracks SLA compliance, with a target to acknowledge within 48 hours. A monitor-and-improve cycle closes the loop.</li>
+<li><strong>External parties:</strong> a case can be referred to a third party if required.</li>
+</ul>
+<h4>Control points</h4>
+<ul class="l"><li>A 48-hour service target for acknowledgement.</li><li>An escalation decision after investigation.</li><li>A satisfaction check: if the customer is not satisfied, the case is reopened and goes back to investigation. If they are, the case is closed.</li></ul>
+</article>
+</div></section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lede">What I use, and what I use it for.</p>
+    <div class="skills">
+      <div><h3>Recruitment and onboarding</h3><ul><li>Recruitment strategy and candidate selection</li><li>Hiring manager partnership</li><li>Time-to-hire reduction</li><li>Onboarding and integration</li><li>Workforce planning</li></ul></div>
+      <div><h3>Employee relations</h3><ul><li>Conflict resolution and workplace investigations</li><li>Grievance and disciplinary processes</li><li>Policy interpretation</li><li>Manager coaching</li></ul></div>
+      <div><h3>Employee lifecycle and HR administration</h3><ul><li>Contract and benefits administration</li><li>Leave and absence management</li><li>Employee records</li><li>Offboarding</li></ul></div>
+      <div><h3>Training, engagement and performance</h3><ul><li>Training coordination and L&amp;D support</li><li>Retention and engagement</li><li>Performance framework and annual reviews</li></ul></div>
+      <div><h3>HR policy and compliance</h3><ul><li>HR policies and procedures</li><li>Internal audit and regulatory compliance</li><li>Confidentiality and data integrity</li><li>Process documentation and SOPs</li></ul></div>
+      <div><h3>HR systems and data</h3><ul><li>MonakERP HRIS, ERP and CRM</li><li>Excel, Power Query and Power BI</li><li>Visio and Lucidchart</li><li>Microsoft 365, including SharePoint</li></ul></div>
+      <div><h3>Credentials</h3><ul><li>Business Data Analytics (CBDA), Centre for Business Analysis: in progress</li><li>Business Process Management, Educourse, Oct 2026</li><li>Power BI Course, Santander Open Academy, Apr 2026</li><li>Negotiation, Singapore Polytechnic, Nov 2025</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+    </div>
+    <div>
+      <p>HR and People Operations professional with 2+ years of experience supporting the full employee lifecycle in Ghana and France. I advise employees and managers on HR processes, resolve workplace matters, keep records compliant, and report on the workforce with data.</p>
+      <p>I completed a Master in Management (International Business and Corporate Development) at the Conservatoire National des Arts et Métiers (CNAM) in Paris; the diploma is pending issuance. My first degree is a BA in Human Resource Management and Psychology from the University of Ghana.</p>
+      <p><strong>Available immediately.</strong> Based in Paris and willing to relocate. I require visa sponsorship.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="lede">Hiring, or want to talk about a role? Send me a message.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:benjaminowusu20@outlook.com">benjaminowusu20@outlook.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/benjamin-owusu-a26430356">LinkedIn</a>
+      <a class="btn ghost" href="tel:+33753951718">+33 7 53 95 17 18</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Benjamin Owusu</div></footer>
+</body>
+</html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
